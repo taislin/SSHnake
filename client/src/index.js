@@ -3,9 +3,6 @@ import { io } from "socket.io-client";
 import { Terminal } from "xterm";
 import { FitAddon } from "xterm-addon-fit";
 
-let sessionFooter;
-let currentDate;
-let myFile;
 let errorExists;
 const term = new Terminal();
 // DOM properties
@@ -52,11 +49,11 @@ socket.on("title", (data) => {
 });
 
 socket.on("status", (data) => {
-	status.innerHTML = data;
+	status.textContent = data;
 });
 
 socket.on("ssherror", (data) => {
-	status.innerHTML = data;
+	status.textContent = data;
 	status.style.backgroundColor = "red";
 	errorExists = true;
 });
@@ -67,7 +64,7 @@ socket.on("headerBackground", (data) => {
 
 socket.on("header", (data) => {
 	if (data) {
-		header.innerHTML = data;
+		header.textContent = data;
 		header.style.display = "block";
 		// header is 19px and footer is 19px, recaculate new terminal-container and resize
 		terminalContainer.style.height = "calc(100% - 38px)";
@@ -76,8 +73,7 @@ socket.on("header", (data) => {
 });
 
 socket.on("footer", (data) => {
-	sessionFooter = data;
-	footer.innerHTML = data;
+	footer.textContent = data;
 });
 
 socket.on("statusBackground", (data) => {
@@ -87,7 +83,7 @@ socket.on("statusBackground", (data) => {
 socket.on("disconnect", (err) => {
 	if (!errorExists) {
 		status.style.backgroundColor = "red";
-		status.innerHTML = `WEBSOCKET SERVER DISCONNECTED: ${err}`;
+		status.textContent = `WEBSOCKET SERVER DISCONNECTED: ${err}`;
 	}
 	socket.io.reconnection(false);
 	countdown.classList.remove("active");
@@ -96,7 +92,7 @@ socket.on("disconnect", (err) => {
 socket.on("error", (err) => {
 	if (!errorExists) {
 		status.style.backgroundColor = "red";
-		status.innerHTML = `ERROR: ${err}`;
+		status.textContent = `ERROR: ${err}`;
 	}
 });
 

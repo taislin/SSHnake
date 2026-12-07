@@ -4,16 +4,26 @@ const TerserPlugin = require("terser-webpack-plugin");
 
 module.exports = {
 	mode: "production",
+	context: path.resolve(__dirname, ".."),
+	entry: {
+		sshnake: "./client/src/index.js",
+	},
+	output: {
+		filename: "[name].bundle.js",
+		path: path.resolve(__dirname, "../client/public"),
+	},
+	resolve: {
+		extensions: [".js", ".json"],
+	},
 	optimization: {
 		minimize: true,
 		minimizer: [
 			new TerserPlugin({
 				terserOptions: {
-					ie8: false,
-					safari10: false,
-
 					compress: {
-						unsafe: true,
+						// "unsafe" rewrites can change behaviour; keep the output
+						// reliable rather than marginally smaller.
+						unsafe: false,
 					},
 					mangle: true,
 					keep_fnames: true,
@@ -22,32 +32,8 @@ module.exports = {
 			}),
 		],
 	},
-	context: path.resolve("__dirname", "../"),
-	resolve: {
-		extensions: ["", ".webpack.js", ".web.js", ".js"],
+	performance: {
+		hints: false,
 	},
-	entry: {
-		sshnake: "./client/src/index.js",
-	},
-	output: {
-		filename: "[name].bundle.js",
-		path: path.resolve(__dirname, "../client/public"),
-	},
-	module: {
-		rules: [
-			// All output '.js' files will have any sourcemaps re-processed by 'source-map-loader'.
-			{
-				test: /\.js$/,
-				include: [path.resolve(__dirname, "src", "client")],
-				use: [
-					{
-						loader: "babel-loader",
-						options: {
-							plugins: [["import", { libraryName: "antd", style: true }, "antd"]],
-						},
-					},
-				],
-			},
-		],
-	},
+	devtool: false,
 };

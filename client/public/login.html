@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Login</title>
 		<link rel="icon" href="favicon.ico" />
 		<link rel="stylesheet" href="login.css" />
 	</head>
 	<body>
-		<h1 style="font-size: 4em">SSHnake</h1>
-		<div style="color: #48c348">Web-based SSH client</div>
-		<div style="font-size: 4em">🐍</div>
+		<h1>SSHnake</h1>
+		<div class="tagline">Web-based SSH client</div>
+		<div class="snake">🐍</div>
 		<form method="POST" action="/submit">
 			<p>
 				<label for="host">Server</label><br />
-				<input name="host" /><br />
+				<input id="host" name="host" autocomplete="off" spellcheck="false" required /><br />
 				<label for="username">Username</label><br />
-				<input name="username" /><br />
+				<input id="username" name="username" autocomplete="username" spellcheck="false" required /><br />
 				<label for="userpassword">Password</label><br />
-				<input name="userpassword" type="password" /><br />
+				<input id="userpassword" name="userpassword" type="password" autocomplete="current-password" required /><br />
 			</p>
 			<button type="submit" value="Login">Login</button>
 		</form>

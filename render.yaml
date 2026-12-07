@@ -1,0 +1,33 @@
+# Render Blueprint for SSHnake.
+#
+# Deploy with: Dashboard -> New -> Blueprint -> connect this repository.
+# Render terminates TLS in front of the service, so TRUST_PROXY and
+# COOKIE_SECURE must be enabled for secure session cookies.
+services:
+  - type: web
+    name: sshnake
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Render provides PORT automatically; only the bind address is needed.
+      - key: LISTEN
+        value: 0.0.0.0
+      # Generated once and kept stable across deploys.
+      - key: SESSION_SECRET
+        generateValue: true
+      # Gateway login. Required for a public deployment; enter both values
+      # when creating the Blueprint.
+      - key: AUTH_USER
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      # Render serves the app over HTTPS through its proxy.
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
